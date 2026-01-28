@@ -1,5 +1,8 @@
 import logging
-logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s : %(message)s')
+logging.basicConfig(
+    level=logging.DEBUG, 
+    format='%(asctime)s - %(levelname)s : %(message)s'
+    )
 
 def calculate_grade_average(grade_sum, number_of_grades):
     logging.debug(f"Input: grade_sum: {grade_sum}")
