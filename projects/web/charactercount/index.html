@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <style>
+            :root {
+                --bcolor: white;
+                --boxcolor: rgba(236, 236, 236, 0.535);
+                --textcolor: blue;
+            }
+            body {
+                background-color: var(--bcolor);
+            }
+            h1 {
+                font-family: Verdana, Geneva, Tahoma, sans-serif;
+            }
+            #input {
+                background-color: var(--boxcolor);
+                width: 100%;
+                height: 500px;
+                vertical-align: text-top;
+                color: var(--textcolor);
+                font-size: large;
+            }
+            p {
+                color: var(--textcolor);
+            }
+        </style>
+
+        <script>
+            function init() {
+                let select = document.querySelector('#input'); {
+                    select.addEventListener('input', function() {
+                        let len = select.value.length;
+                        document.getElementById('count').innerHTML = `<p>Character count: ${len}</p>`;
+                    })
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', init)
+        </script>
+
+        <title>Live Character Count!</title>
+    </head>
+    <body>
+        <h1>Enter text below:</h1>
+        <textarea id="input"></textarea>
+        <p id="count">Character count: </p>
+    </body>
+</html>

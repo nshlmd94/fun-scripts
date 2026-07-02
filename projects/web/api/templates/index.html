@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <title>API data view</title>
+        <script>
+            
+            async function workoutData() {
+                const response = await fetch('/api/workout');
+                const workouts = await response.json();
+
+                for (const workout of workouts) {
+                    let workoutLogs = document.querySelector('.workout-logs')
+                    const li = document.createElement('li');
+                    li.textContent = `${workout['date']}: ${workout['calories burned']}`;
+                    workoutLogs.appendChild(li);
+                }
+            }
+            
+            async function bodymassData() {
+                const response = await fetch('/api/weight');
+                const weights = await response.json();
+
+                for(const weight of weights) {
+                    let bodymassLogs = document.querySelector('.body-mass-logs')
+                    const li = document.createElement('li');
+                    li.textContent = `${weight['date']}: ${weight['value']}`;
+                    bodymassLogs.appendChild(li);
+                }
+            }
+        
+            document.addEventListener('DOMContentLoaded', workoutData);
+            document.addEventListener('DOMContentLoaded', bodymassData);
+        </script>
+    </head>
+    <body>
+        <ul class="workout-logs"></ul>
+        <ul class="body-mass-logs"></ul>
+    </body>
+</html>

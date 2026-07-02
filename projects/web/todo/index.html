@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>To-do list!</title>
+        <link rel="preconnect" href="https://googleapis.com">
+        <link href="https://googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+        <style>
+            :root {
+                --highlight-color: #079b6e;
+                --default-color: rgb(220, 245, 238);
+                --text-heading-color: rgb(78, 78, 78);
+                --text-placeholder-color: rgb(188, 188, 188);
+                --font-text: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            }
+            h1 {
+                font-family: var(--font-text);
+                font-weight: 400;
+                color: var(--text-heading-color);
+            }
+            button {
+                border: 0px solid var(--highlight-color);
+                outline: none;
+                height: 24px;
+                background-color: var(--default-color);
+                color: var(--highlight-color);
+                font-family: var(--font-text);
+                font-weight: bold;
+            } 
+            button:active {
+                background-color: var(--highlight-color);
+                color: var(--default-color);
+            }
+            button:hover {
+                background-color: var(--highlight-color);
+                color: var(--default-color);
+            }
+            #to-do {
+                margin-top: 20px;
+            }
+            ul {
+                padding-left: 0;
+            }
+            li {
+                list-style: none;
+                display: flex;
+                align-items: center;
+                padding-bottom: 10px;
+            }
+            .checkbox {
+                margin-right: 10px;
+                width: 14px;
+                height: 14px;
+            }
+            .task-input {
+                border: none;
+                color: var(--text-heading-color);
+                font-size: 16px;
+                width: 70%;
+            }
+            .task-input::placeholder {
+                color: var(--text-placeholder-color);
+            }
+        </style>
+
+        <script>
+            let todos = [];
+
+            function createTodoElement(id, text, checked) {
+                let newElement = document.createElement('li');
+                let checkBox = document.createElement('input');
+                let deleteBtn = document.createElement('button');
+                let editElement = document.createElement('input');
+                let listElement = document.getElementById('list-items');
+
+                checkBox.type = 'checkbox';
+                editElement.type = 'text';
+                deleteBtn.type = 'button';
+                editElement.placeholder = 'add your todo';
+
+                editElement.value = text;
+                checkBox.checked = checked;
+
+                checkBox.classList.add('checkbox');
+                editElement.classList.add('task-input');
+                deleteBtn.ariaLabel = 'Delete'
+
+                deleteBtn.innerHTML = `&times;`;
+                newElement.dataset.id = id;
+                newElement.appendChild(checkBox);
+                newElement.appendChild(editElement); 
+                newElement.appendChild(deleteBtn);
+                
+                listElement.appendChild(newElement);
+
+                editElement.addEventListener('blur', function() {
+                    const item = todos.find(t => t.id === id);
+                    item.text = editElement.value;
+                    localStorage.setItem('todos', JSON.stringify(todos));
+                });
+
+                checkBox.addEventListener('change', function() {
+                    editElement.style.textDecoration = checkBox.checked ? 'line-through' : 'none';
+                    const item = todos.find(t => t.id === id);
+                    item.checked = checkBox.checked;
+                    localStorage.setItem('todos', JSON.stringify(todos));
+                });
+
+                if (checked === true) {
+                        editElement.style.textDecoration = 'line-through';
+                }
+
+                deleteBtn.addEventListener('click', function() {
+                    todos = todos.filter(t => t.id !== id);
+                    localStorage.setItem('todos', JSON.stringify(todos));
+                    newElement.remove();
+                    console.log('deleting');
+                })
+            }
+
+            function loadFromStorage() {
+                todos = JSON.parse(localStorage.getItem('todos')) || [];
+                for (const todo of todos) {
+                    createTodoElement(todo.id, todo.text, todo.checked);
+                }
+            }
+
+            function init() {
+                let btn = document.getElementById('btn');
+                btn.addEventListener('click', function() {
+                    const id = Date.now();
+                    todos.push({id: id, text: '', checked: false});
+                    localStorage.setItem('todos', JSON.stringify(todos));
+                    createTodoElement(id, '', false);
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                loadFromStorage();
+                init();
+            });
+        </script>
+    </head>
+    <body>
+        <div>
+            <h1>Your to-do list</h1>
+        </div>
+        <div>
+            <button id="btn" type="submit">+ add a new list item</button>
+        </div>
+        <div id="to-do">
+            <ul id="list-items"></ul>
+        </div>
+    </body>
+</html>

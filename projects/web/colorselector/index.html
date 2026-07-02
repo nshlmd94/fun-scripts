@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Color Selector!</title>
+        <style>
+            :root {
+                --background-color: white;
+            }
+            body {
+                background-color: var(--background-color);
+            }
+            input {
+                width: 70%;
+            }
+            label {
+                font-size: large;
+                font-weight: bold;
+            }
+            section {
+                width: calc(100vw - 100px);
+                height: calc(100vh - 400px);
+            }
+        </style>
+        <script>
+
+            const map = new Map()
+                    .set(10, 'A')
+                    .set(11, 'B')
+                    .set(12, 'C')
+                    .set(13, 'D')
+                    .set(14, 'E')
+                    .set(15, 'F');
+
+            function calcHex(input) {
+                let firstDigit = Math.floor(input / 16) < 10 ? Math.floor(input / 16) : map.get(Math.floor(input / 16));
+                let nextDigit = (input % 16) < 10 ? (input % 16) : map.get(input % 16);
+                let output = `${firstDigit}${nextDigit}`;
+                return output;
+            }
+
+            function init() {
+                let redHex = '00';
+                let greenHex = '00';
+                let blueHex = '00';
+
+                let redRBG = 0;
+                let greenRBG = 0;
+                let blueRBG = 0;
+
+                let element = document.querySelector('#backgroundcolorchange');
+                let hexElement = document.querySelector('#hexvalue');
+                let rgbElement = document.querySelector('#rbgvalue');
+
+                let currentValues = document.querySelectorAll('input'); {
+                    for(let slider of currentValues) {
+                        slider.addEventListener('input', function() {
+                            if(slider.name === 'Red') {
+                                let input = slider.value;
+                                redRBG = input;
+                                let output = document.querySelector('#redSliderValue');
+                                output.value = calcHex(input);
+                                redHex = output.value;
+                                hexElement.innerHTML = `<p id="hexvalue">Hex Value: #${redHex}${greenHex}${blueHex}</p>`;
+                                rgbElement.innerHTML = `<p id="rbgvalue">RBG Value: RBG(${redRBG}, ${greenRBG}, ${blueRBG})</p>`;
+                                element.style.backgroundColor = `#${redHex}${greenHex}${blueHex}`; 
+                            }
+                            else if(slider.name === 'Green') {
+                                let input = slider.value;
+                                greenRBG = input;
+                                let output = document.querySelector('#greenSliderValue');
+                                output.value = calcHex(input);
+                                greenHex = output.value;
+                                hexElement.innerHTML = `<p id="hexvalue">Hex Value: #${redHex}${greenHex}${blueHex}</p>`;
+                                rgbElement.innerHTML = `<p id="rbgvalue">RBG Value: RBG(${redRBG}, ${greenRBG}, ${blueRBG})</p>`;
+                                element.style.backgroundColor = `#${redHex}${greenHex}${blueHex}`; 
+                            }
+                            else if(slider.name === 'Blue') {
+                                let input = slider.value;
+                                blueRBG = input;
+                                let output = document.querySelector('#blueSliderValue');
+                                output.value = calcHex(input);
+                                blueHex = output.value;
+                                hexElement.innerHTML = `<p id="hexvalue">Hex Value: #${redHex}${greenHex}${blueHex}</p>`;
+                                rgbElement.innerHTML = `<p id="rbgvalue">RBG Value: RBG(${redRBG}, ${greenRBG}, ${blueRBG})</p>`;
+                                element.style.backgroundColor = `#${redHex}${greenHex}${blueHex}`; 
+                            }
+                        })
+                    }
+                }
+            }
+            document.addEventListener('DOMContentLoaded', init);
+        </script>
+    </head>
+    <body>
+        <div>
+            <label>Red</label>
+            <input type="range" id="red" name="Red" min="0" max="255" value="0" step="1">
+            <output id="redSliderValue" value="0">0</output>
+        </div>
+        <div>
+            <label>Green</label>
+            <input type="range" id="green" name="Green" min="0" max="255" value="0" step="1">
+            <output id="greenSliderValue" value="0">0</output>
+        </div>
+        <div>
+            <label>Blue</label>
+            <input type="range" id="blue" name="Blue" min="0" max="255" value="0" step="1">
+            <output id="blueSliderValue" value="0">0</output>
+        </div>
+        <div>
+            <p id="hexvalue">Hex Value: #000000</p>
+            <p id="rbgvalue">RBG Value: RBG(0, 0, 0)</p>
+        </div>
+        <div>
+            <section id="backgroundcolorchange"></section>
+        </div>
+    </body>
+</html>
